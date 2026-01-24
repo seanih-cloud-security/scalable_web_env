@@ -6,7 +6,7 @@ resource "aws_lb" "my_alb" {
   subnets            = [aws_subnet.public_subnet_a.id, aws_subnet.public_subnet_b.id]
   
   tags = {
-    Environment = "DEV ENV"
+    Environment = "Dev Env"
   }
 }
 
@@ -14,7 +14,7 @@ resource "aws_lb_target_group" "alb_tg" {
   name     = "my-target-group"
   port     = 80
   protocol = "HTTP"
-  vpc_id   = aws_vpc.intern_vpc.id
+  vpc_id   = aws_vpc.dev_vpc.id
 
   health_check {
     path                = "/"
@@ -25,7 +25,7 @@ resource "aws_lb_target_group" "alb_tg" {
   }
 
   tags = {
-    Environment = "DEV ENV"
+    Environment = "Dev Env"
   }
 }
 

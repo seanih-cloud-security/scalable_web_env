@@ -92,16 +92,16 @@ These are the variables needed to configure various resources. You can keep the 
 ### Networking Configuration
 
 ```
-resource "aws_vpc" "intern_vpc" {
+resource "aws_vpc" "dev_vpc" {
   cidr_block = var.vpc_cidr
 
   tags = {
-    Name = "Internship-VPC"
+    Name = "Development-VPC"
   }
 }
 
 resource "aws_subnet" "public_subnet_a" {
-  vpc_id                  = aws_vpc.intern_vpc.id
+  vpc_id                  = aws_vpc.dev_vpc.id
   cidr_block              = var.public_subnet_a_cidr
   availability_zone       = "us-east-1a"
   map_public_ip_on_launch = true
@@ -112,7 +112,7 @@ resource "aws_subnet" "public_subnet_a" {
 }
 
 resource "aws_subnet" "public_subnet_b" {
-  vpc_id                  = aws_vpc.intern_vpc.id
+  vpc_id                  = aws_vpc.dev_vpc.id
   cidr_block              = var.public_subnet_b_cidr
   availability_zone       = "us-east-1b"
   map_public_ip_on_launch = true
@@ -123,7 +123,7 @@ resource "aws_subnet" "public_subnet_b" {
 }
 
 resource "aws_subnet" "private_subnet_a" {
-  vpc_id            = aws_vpc.intern_vpc.id
+  vpc_id            = aws_vpc.dev_vpc.id
   cidr_block        = var.private_subnet_a_cidr
   availability_zone = "us-east-1a"
 
@@ -133,7 +133,7 @@ resource "aws_subnet" "private_subnet_a" {
 }
 
 resource "aws_subnet" "private_subnet_b" {
-  vpc_id            = aws_vpc.intern_vpc.id
+  vpc_id            = aws_vpc.dev_vpc.id
   cidr_block        = var.private_subnet_b_cidr
   availability_zone = "us-east-1b"
 
@@ -143,11 +143,11 @@ resource "aws_subnet" "private_subnet_b" {
 }
 
 resource "aws_internet_gateway" "ig" {
-  vpc_id = aws_vpc.intern_vpc.id
+  vpc_id = aws_vpc.dev_vpc.id
 }
 
 resource "aws_route_table" "route_table" {
-  vpc_id = aws_vpc.intern_vpc.id
+  vpc_id = aws_vpc.dev_vpc.id
 
   route {
     # traffic LEAVING the route table to any IP over the internet
@@ -167,7 +167,7 @@ This Terraform configuration establishes the foundational networking resources f
 resource "aws_security_group" "lb_sg" {
   name        = "allow_tls"
   description = "load balancer security group"
-  vpc_id      = aws_vpc.intern_vpc.id
+  vpc_id      = aws_vpc.dev_vpc.id
 
   tags = {
     Name = "allow_tls"
@@ -185,7 +185,7 @@ resource "aws_vpc_security_group_ingress_rule" "lb_sg_ingress" {
 resource "aws_security_group" "app_instance" {
   name        = "app_instance"
   description = "app instance security group"
-  vpc_id      = aws_vpc.intern_vpc.id
+  vpc_id      = aws_vpc.dev_vpc.id
 
   tags = {
     Name = "app_instance"
@@ -278,7 +278,7 @@ resource "aws_lb_target_group" "alb_tg" {
   name     = "my-target-group"
   port     = 80
   protocol = "HTTP"
-  vpc_id   = aws_vpc.intern_vpc.id
+  vpc_id   = aws_vpc.dev_vpc.id
 
   health_check {
     path                = "/"

@@ -1,7 +1,7 @@
 resource "aws_security_group" "lb_sg" {
   name        = "allow_tls"
   description = "load balancer security group"
-  vpc_id      = aws_vpc.intern_vpc.id
+  vpc_id      = aws_vpc.dev_vpc.id
 
   tags = {
     Name = "allow_tls"
@@ -19,7 +19,7 @@ resource "aws_vpc_security_group_ingress_rule" "lb_sg_ingress" {
 resource "aws_security_group" "app_instance" {
   name        = "app_instance"
   description = "app instance security group"
-  vpc_id      = aws_vpc.intern_vpc.id
+  vpc_id      = aws_vpc.dev_vpc.id
 
   tags = {
     Name = "app_instance"
